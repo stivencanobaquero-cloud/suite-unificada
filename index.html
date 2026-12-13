@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suite Unificada — Herramientas & Ambiente</title>
+  <link rel="stylesheet" href="css/ambiente.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body class="clima-despejado">
+  <!-- Capa ambiental (no bloquea clics) -->
+  <canvas id="lienzo-ambiente" aria-hidden="true"></canvas>
+  <div id="capa-relampago" aria-hidden="true"></div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="brand-area">
+      <button id="btn-inicio" class="brand-logo" type="button" title="Volver al inicio">
+        <span class="brand-dot"></span>
+        <span>SUITE UNIFICADA</span>
+      </button>
+      <div id="estado-ambiente" class="ambiente-badges"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-toggle-controles" class="btn btn-ghost" type="button">
+        Ambiente y pruebas
+      </button>
+      <button id="btn-volver-hub" class="btn btn-secondary oculto" type="button">
+        ← Volver al inicio
+      </button>
+    </div>
+  </header>
+
+  <!-- Panel desplegable para probar ciclos de 14h, 12h y clima -->
+  <aside id="panel-ambiente" class="panel-ambiente oculto">
+    <div class="panel-ambiente-grid">
+      <div>
+        <label class="etiqueta">Clima activo</label>
+        <div class="grupo-botones" id="controles-clima">
+          <button class="chip activo" data-clima="auto" type="button">Auto</button>
+          <button class="chip" data-clima="despejado" type="button">Despejado</button>
+          <button class="chip" data-clima="nubes" type="button">Nubes</button>
+          <button class="chip" data-clima="lluvia" type="button">Lluvia</button>
+          <button class="chip" data-clima="tormenta" type="button">Tormenta</button>
+          <button class="chip" data-clima="nieve" type="button">Nieve</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="etiqueta">Simular ciclos (pruebas rápidas)</label>
+        <div class="grupo-botones">
+          <button id="btn-sim-14h" class="btn btn-ghost" type="button">Cambiar fondo (+14h)</button>
+          <button id="btn-sim-12h" class="btn btn-ghost" type="button">Cambiar fauna (+12h)</button>
+          <button id="btn-reset-ciclos" class="btn btn-ghost" type="button">Hora real</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenedor principal -->
+  <main class="contenedor">
+    <!-- Vista 1: Hub con las 4 herramientas -->
+    <section id="vista-hub" class="vista activa">
+      <div class="hero">
+        <span class="pill">Plataforma unificada · 4 herramientas en vivo</span>
+        <h1>Elige qué vas a construir o gestionar hoy</h1>
+        <p>
+          Todo en un mismo espacio con atmósfera dinámica: fondos que rotan cada 14 horas,
+          criaturas cada 12 horas y clima en tiempo real.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="tarjeta-herramienta" data-ruta="marca">
+          <div class="tarjeta-top">
+            <span class="num-modulo">01</span>
+            <span class="badge-tag">Diseño y Marca</span>
+          </div>
+          <h2>Identidad Visual y Kit de Marca</h2>
+          <p>
+            Genera paletas con validación de contraste, jerarquía tipográfica, tarjetas y piezas
+            exportables en SVG o CSS sin saber dibujar.
+          </p>
+          <button class="btn btn-primario abrir-modulo" data-ruta="marca" type="button">
+            Abrir herramienta →
+          </button>
+        </article>
+
+        <article class="tarjeta-herramienta" data-ruta="simulador">
+          <div class="tarjeta-top">
+            <span class="num-modulo">02</span>
+            <span class="badge-tag">Ingeniería y Números</span>
+          </div>
+          <h2>Simulador de Operaciones y Costos</h2>
+          <p>
+            Modela costos fijos, precios, capacidad, cuellos de botella y punto de equilibrio con
+            comparación inmediata de escenarios.
+          </p>
+          <button class="btn btn-primario abrir-modulo" data-ruta="simulador" type="button">
+            Abrir herramienta →
+          </button>
+        </article>
+
+        <article class="tarjeta-herramienta" data-ruta="torneos">
+          <div class="tarjeta-top">
+            <span class="num-modulo">03</span>
+            <span class="badge-tag">Competencia en Vivo</span>
+          </div>
+          <h2>Torneos, Ligas y Analítica</h2>
+          <p>
+            Organiza ligas o llaves, registra resultados, calcula rachas, historial cara a cara y
+            tablas de posiciones al instante.
+          </p>
+          <button class="btn btn-primario abrir-modulo" data-ruta="torneos" type="button">
+            Abrir herramienta →
+          </button>
+        </article>
+
+        <article class="tarjeta-herramienta" data-ruta="curaduria">
+          <div class="tarjeta-top">
+            <span class="num-modulo">04</span>
+            <span class="badge-tag">Archivo y Curaduría</span>
+          </div>
+          <h2>Tableros de Referencias y Curaduría</h2>
+          <p>
+            Centraliza enlaces, notas y recursos con etiquetas, búsqueda instantánea, filtros y
+            modo lectura limpio.
+          </p>
+          <button class="btn btn-primario abrir-modulo" data-ruta="curaduria" type="button">
+            Abrir herramienta →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vista 2: Espacio de trabajo de la herramienta activa -->
+    <section id="vista-modulo" class="vista oculto">
+      <div id="contenedor-modulo" class="espacio-trabajo"></div>
+    </section>
+  </main>
+
+  <script src="js/ambiente.js"></script>
+  <script src="js/marca.js"></script>
+  <script src="js/simulador.js"></script>
+  <script src="js/torneos.js"></script>
+  <script src="js/curaduria.js"></script>
+  <script src="js/router.js"></script>
+</body>
+</html>
