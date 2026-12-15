@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suite Unificada — Herramientas & Ambiente</title>
+  <title>Suite Unificada — Herramientas &amp; Ambiente</title>
   <link rel="stylesheet" href="css/ambiente.css" />
   <link rel="stylesheet" href="css/base.css" />
 </head>
@@ -27,7 +27,7 @@
         Ambiente y pruebas
       </button>
       <button id="btn-volver-hub" class="btn btn-secondary oculto" type="button">
-        ← Volver al inicio
+        &larr; Volver al inicio
       </button>
     </div>
   </header>
@@ -63,72 +63,121 @@
     <!-- Vista 1: Hub con las 4 herramientas -->
     <section id="vista-hub" class="vista activa">
       <div class="hero">
-        <span class="pill">Plataforma unificada · 4 herramientas en vivo</span>
+        <span class="pill">Plataforma unificada &middot; 4 herramientas en vivo</span>
         <h1>Elige qué vas a construir o gestionar hoy</h1>
-        <p>
-          Todo en un mismo espacio con atmósfera dinámica: fondos que rotan cada 14 horas,
-          criaturas cada 12 horas y clima en tiempo real.
-        </p>
       </div>
 
       <div class="grid-4">
-        <article class="tarjeta-herramienta" data-ruta="marca">
+        <article class="tarjeta-herramienta modulo-marca" data-ruta="marca">
           <div class="tarjeta-top">
             <span class="num-modulo">01</span>
             <span class="badge-tag">Diseño y Marca</span>
           </div>
-          <h2>Identidad Visual y Kit de Marca</h2>
-          <p>
-            Genera paletas con validación de contraste, jerarquía tipográfica, tarjetas y piezas
-            exportables en SVG o CSS sin saber dibujar.
-          </p>
+          <div class="tarjeta-cuerpo">
+            <div class="icono-modulo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <circle cx="9" cy="11" r="2.2" />
+                <path d="M13 10h5M13 14h4" />
+              </svg>
+            </div>
+            <h2>Identidad Visual y Kit de Marca</h2>
+            <p>
+              Estudio de identidad con control de posición, tipografías, contrastes y exportación
+              visual en SVG y PNG sin dibujar a mano.
+            </p>
+            <div class="tags-capacidad">
+              <span>Posición libre</span>
+              <span>Tipografías</span>
+              <span>SVG &amp; PNG</span>
+            </div>
+          </div>
           <button class="btn btn-primario abrir-modulo" data-ruta="marca" type="button">
-            Abrir herramienta →
+            Abrir herramienta &rarr;
           </button>
         </article>
 
-        <article class="tarjeta-herramienta" data-ruta="simulador">
+        <article class="tarjeta-herramienta modulo-simulador" data-ruta="simulador">
           <div class="tarjeta-top">
             <span class="num-modulo">02</span>
             <span class="badge-tag">Ingeniería y Números</span>
           </div>
-          <h2>Simulador de Operaciones y Costos</h2>
-          <p>
-            Modela costos fijos, precios, capacidad, cuellos de botella y punto de equilibrio con
-            comparación inmediata de escenarios.
-          </p>
+          <div class="tarjeta-cuerpo">
+            <div class="icono-modulo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 19V5M4 19h16" />
+                <path d="M8 15l3-4 3 2 4-6" />
+              </svg>
+            </div>
+            <h2>Simulador de Operaciones y Costos</h2>
+            <p>
+              Modela partidas de costos fijos y variables, capacidad, cuellos de botella, punto de
+              equilibrio y escenarios comparativos.
+            </p>
+            <div class="tags-capacidad">
+              <span>Desglose costos</span>
+              <span>Cuellos botella</span>
+              <span>Escenarios</span>
+            </div>
+          </div>
           <button class="btn btn-primario abrir-modulo" data-ruta="simulador" type="button">
-            Abrir herramienta →
+            Abrir herramienta &rarr;
           </button>
         </article>
 
-        <article class="tarjeta-herramienta" data-ruta="torneos">
+        <article class="tarjeta-herramienta modulo-torneos" data-ruta="torneos">
           <div class="tarjeta-top">
             <span class="num-modulo">03</span>
             <span class="badge-tag">Competencia en Vivo</span>
           </div>
-          <h2>Torneos, Ligas y Analítica</h2>
-          <p>
-            Organiza ligas o llaves, registra resultados, calcula rachas, historial cara a cara y
-            tablas de posiciones al instante.
-          </p>
+          <div class="tarjeta-cuerpo">
+            <div class="icono-modulo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" />
+                <path d="M12 14v5M8 19h8M5 6h2M17 6h2" />
+              </svg>
+            </div>
+            <h2>Torneos, Ligas y Analítica</h2>
+            <p>
+              Administra participantes libres, registra resultados y kills, calcula posiciones y
+              descarga la tabla en plantilla visual.
+            </p>
+            <div class="tags-capacidad">
+              <span>Gestión libre</span>
+              <span>Kills &amp; PTS</span>
+              <span>Tabla PNG</span>
+            </div>
+          </div>
           <button class="btn btn-primario abrir-modulo" data-ruta="torneos" type="button">
-            Abrir herramienta →
+            Abrir herramienta &rarr;
           </button>
         </article>
 
-        <article class="tarjeta-herramienta" data-ruta="curaduria">
+        <article class="tarjeta-herramienta modulo-curaduria" data-ruta="curaduria">
           <div class="tarjeta-top">
             <span class="num-modulo">04</span>
-            <span class="badge-tag">Archivo y Curaduría</span>
+            <span class="badge-tag">Noticias y Curaduría</span>
           </div>
-          <h2>Tableros de Referencias y Curaduría</h2>
-          <p>
-            Centraliza enlaces, notas y recursos con etiquetas, búsqueda instantánea, filtros y
-            modo lectura limpio.
-          </p>
+          <div class="tarjeta-cuerpo">
+            <div class="icono-modulo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M8 8h8M8 12h8M8 16h5" />
+              </svg>
+            </div>
+            <h2>Noticias, Curaduría y Referencias</h2>
+            <p>
+              Portal tipo revista para publicar noticias, curar temas y guardar referencias con
+              filtros, destacados y modo lectura.
+            </p>
+            <div class="tags-capacidad">
+              <span>Estilo revista</span>
+              <span>Noticias</span>
+              <span>Modo lectura</span>
+            </div>
+          </div>
           <button class="btn btn-primario abrir-modulo" data-ruta="curaduria" type="button">
-            Abrir herramienta →
+            Abrir herramienta &rarr;
           </button>
         </article>
       </div>
