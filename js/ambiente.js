@@ -1,6 +1,6 @@
 (() => {
   const canvas = document.getElementById("lienzo-ambiente");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas ? canvas.getContext("2d") : null;
   const capaRelampago = document.getElementById("capa-relampago");
   const badgesEl = document.getElementById("estado-ambiente");
 
@@ -8,17 +8,17 @@
   const MS_12H = 12 * 60 * 60 * 1000;
 
   const FONDOS_14H = [
-    { nombre: "Abismo Azul", top: "#07111f", mid: "#0f2942", bot: "#183a5a" },
-    { nombre: "Crepúsculo Cobre", top: "#190c1c", mid: "#471c36", bot: "#7c2d36" },
-    { nombre: "Bosque Esmeralda", top: "#061614", mid: "#0d322c", bot: "#174e43" },
-    { nombre: "Nebulosa Íntima", top: "#0d091f", mid: "#241647", bot: "#3d226b" }
+    { nombre: "Abismo Azul", top: "#06101d", mid: "#0d263e", bot: "#163554" },
+    { nombre: "Crepúsculo Cobre", top: "#180b1b", mid: "#421933", bot: "#732934" },
+    { nombre: "Bosque Esmeralda", top: "#051412", mid: "#0b2e28", bot: "#14473d" },
+    { nombre: "Nebulosa Íntima", top: "#0b081b", mid: "#211442", bot: "#371e61" }
   ];
 
   const FAUNA_12H = [
-    { nombre: "Luciérnagas", tipo: "luciernagas", cantidad: 26 },
+    { nombre: "Luciérnagas", tipo: "luciernagas", cantidad: 28 },
     { nombre: "Polillas Nocturnas", tipo: "polillas", cantidad: 18 },
-    { nombre: "Aves en Bandada", tipo: "aves", cantidad: 14 },
-    { nombre: "Escarabajos de Luz", tipo: "escarabajos", cantidad: 20 }
+    { nombre: "Aves en Bandada", tipo: "aves", cantidad: 15 },
+    { nombre: "Escarabajos de Luz", tipo: "escarabajos", cantidad: 22 }
   ];
 
   let offsetMs = 0;
@@ -29,6 +29,7 @@
   let nubes = [];
 
   function resize() {
+    if (!canvas) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     initNubes();
@@ -55,6 +56,7 @@
   }
 
   function initCriaturas() {
+    if (!canvas) return;
     const cfg = FAUNA_12H[getIndice12h()];
     criaturas = Array.from({ length: cfg.cantidad }, (_, i) => ({
       tipo: cfg.tipo,
@@ -68,6 +70,7 @@
   }
 
   function initNubes() {
+    if (!canvas) return;
     nubes = Array.from({ length: 6 }, (_, i) => ({
       x: (canvas.width / 5) * i,
       y: 50 + Math.random() * (canvas.height * 0.35),
@@ -78,8 +81,9 @@
   }
 
   function initClima() {
+    if (!canvas) return;
     climaActual = resolverClima();
-    const total = climaActual === "tormenta" ? 130 : climaActual === "lluvia" ? 90 : climaActual === "nieve" ? 65 : 0;
+    const total = climaActual === "tormenta" ? 135 : climaActual === "lluvia" ? 95 : climaActual === "nieve" ? 65 : 0;
     particulasClima = Array.from({ length: total }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -102,6 +106,7 @@
   }
 
   function dibujarFondo() {
+    if (!ctx || !canvas) return;
     const fondo = FONDOS_14H[getIndice14h()];
     const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
     grad.addColorStop(0, fondo.top);
@@ -112,14 +117,14 @@
   }
 
   function dibujarNubes() {
-    if (!["nubes", "lluvia", "tormenta"].includes(climaActual)) return;
+    if (!ctx || !canvas || !["nubes", "lluvia", "tormenta"].includes(climaActual)) return;
     ctx.save();
     for (const n of nubes) {
       n.x += n.vel;
       if (n.x - n.ancho > canvas.width) n.x = -n.ancho;
       ctx.fillStyle = climaActual === "tormenta"
         ? "rgba(30, 41, 59, 0.45)"
-        : "rgba(226, 232, 240, 0.09)";
+        : "rgba(226, 232, 240, 0.08)";
       ctx.beginPath();
       ctx.ellipse(n.x, n.y, n.ancho * 0.5, n.alto * 0.5, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -128,6 +133,7 @@
   }
 
   function dibujarCriaturas() {
+    if (!ctx || !canvas) return;
     for (const c of criaturas) {
       c.fase += 0.04;
       c.x += c.vx + Math.sin(c.fase) * 0.4;
@@ -175,6 +181,7 @@
   }
 
   function dibujarClima() {
+    if (!ctx || !canvas) return;
     if (climaActual === "lluvia" || climaActual === "tormenta") {
       ctx.strokeStyle = climaActual === "tormenta"
         ? "rgba(186, 230, 253, 0.42)"
@@ -194,7 +201,7 @@
         ctx.stroke();
       }
 
-      if (climaActual === "tormenta" && Math.random() < 0.004) {
+      if (climaActual === "tormenta" && capaRelampago && Math.random() < 0.004) {
         capaRelampago.classList.add("destello");
         setTimeout(() => capaRelampago.classList.remove("destello"), 110);
       }
@@ -222,7 +229,6 @@
     requestAnimationFrame(loop);
   }
 
-  // Controles de prueba del panel
   const panel = document.getElementById("panel-ambiente");
   document.getElementById("btn-toggle-controles")?.addEventListener("click", () => {
     panel?.classList.toggle("oculto");

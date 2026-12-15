@@ -13,18 +13,18 @@
   };
 
   function irAlHub() {
-    vistaModulo.classList.add("oculto");
-    vistaHub.classList.remove("oculto");
-    btnVolver.classList.add("oculto");
+    vistaModulo?.classList.add("oculto");
+    vistaHub?.classList.remove("oculto");
+    btnVolver?.classList.add("oculto");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function abrirModulo(ruta) {
     const mod = modulos[ruta];
-    if (!mod || typeof mod.render !== "function") return;
-    vistaHub.classList.add("oculto");
-    vistaModulo.classList.remove("oculto");
-    btnVolver.classList.remove("oculto");
+    if (!mod || typeof mod.render !== "function" || !contenedorModulo) return;
+    vistaHub?.classList.add("oculto");
+    vistaModulo?.classList.remove("oculto");
+    btnVolver?.classList.remove("oculto");
     contenedorModulo.innerHTML = "";
     mod.render(contenedorModulo);
     window.scrollTo({ top: 0, behavior: "smooth" });
